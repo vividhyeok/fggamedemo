@@ -1,0 +1,5 @@
+node_modules/
+.claude/
+.vercel/
+.DS_Store
+*.log

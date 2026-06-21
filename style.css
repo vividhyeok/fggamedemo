@@ -1,0 +1,62 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #0a0a12;
+  color: #e8e8f0;
+  font-family: "Courier New", monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.crt {
+  position: relative;
+  border: 4px solid #2a2a3a;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #000, 0 12px 40px rgba(0,0,0,.6);
+  overflow: hidden;
+  background: #000;
+}
+
+/* scanline overlay for retro CRT feel */
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0px,
+    rgba(0,0,0,0) 2px,
+    rgba(0,0,0,.18) 3px,
+    rgba(0,0,0,.18) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+#game {
+  display: block;
+  width: 960px;
+  max-width: 92vw;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#hint {
+  font-size: 13px;
+  letter-spacing: .5px;
+  color: #8a8aa8;
+  text-align: center;
+}
+#hint b { color: #ffd34d; }
